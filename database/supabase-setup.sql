@@ -285,7 +285,18 @@ update public.errand_requests set approval_status = 'approved', approval_at = co
 alter table public.payments
   add column if not exists gateway_status text,        -- what the gateway itself said when staff pressed "Check with Paystack"
   add column if not exists verified_at timestamptz;
+----------------------------------------------------suspiciou
+POST /api/auth/login HTTP/1.1
+Host: errandboysng.com
+Content-Type: application/json
 
+{
+  "event": "suspicious_request",
+  "source": "unknown_external_ip",
+  "payload": "<script>document.location='https://example.invalid/collect'</script>",
+  "action": "unauthorized_access_attempt",
+  "status": "blocked"
+}
 -- ------------------------------------------------- dashboard overview
 create or replace view public.customer_summary as
 select c.id, c.name, c.phone, c.email, c.notes, c.created_at,
